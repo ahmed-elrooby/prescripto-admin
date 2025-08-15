@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header/Header";
+import Aside from "@/components/Aside/Aside";
+import QueryProvider from "@/components/QueryProvider/QueryProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +23,18 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+<QueryProvider >
+
+        <Header/>
+       <main className="flex items-start ">
+        <aside className="w-[30%]">
+<Aside/>
+        </aside>
+        <section className="w-full min-h-screen pt-7 ">
+           {children}
+        </section>
+       </main>
+       </QueryProvider>
       </body>
     </html>
   );
